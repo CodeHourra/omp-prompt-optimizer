@@ -2,6 +2,8 @@
 
 Oh My Pi (omp) 扩展：`/optimize` 用 LLM 优化输入框里的提示词。
 
+**要求 omp ≥ 19.0.0**（19 起 `@oh-my-pi/pi-tui` 的组件 API 被 node/rows 取代）。0.3.x 及更早版本面向 omp 18，在 19 上启动即报 `Failed to load extension`。
+
 ## 安装
 
 **方式一：marketplace（推荐）**
@@ -23,10 +25,10 @@ Oh My Pi (omp) 扩展：`/optimize` 用 LLM 优化输入框里的提示词。
 - `/optimize <提示词>`：优化参数文本。
 - 输入框已有内容时运行 `/optimize`：优化输入框内容。
 
-仅支持交互式终端（TUI）。生成中弹出浮层面板，按 Markdown 流式渲染结果，**输入框内容保持原文不动**。在 Tern 中显示为原生面板。
+仅支持交互式终端（TUI）。生成中弹出浮层面板，按 Markdown 流式渲染结果，**输入框内容保持原文不动**。面板是 rows 渲染器，终端里逐行绘制，Tern 中作为原生画布节点渲染。
 
 - `Esc`（omp 的中断键）/ `Ctrl+C`：取消生成；首次生成时回退原文，再生成时回到上一版。
-- `↑↓` / `Shift+↑↓` / `PgUp` / `PgDn` / `Home` / `End`：滚动查看全文。
+- `↑↓` 逐行 / `Shift+↑↓` 五行 / `PgUp` `PgDn` / `Home` `End`：滚动查看全文。
 - 生成结束：
   - `Enter` 接受，写入输入框
   - `r` 再生成，之前的版本保留
